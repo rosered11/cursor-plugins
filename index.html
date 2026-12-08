@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือ pstack ภาษาไทย</title>
+<meta name="description" content="คู่มือใช้งาน pstack ภาษาไทย ครบทุกคำสั่ง ทุก playbook ทุก principle พร้อมตัวอย่าง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: sticky สารบัญซ้าย + คอลัมน์อ่านขวา; จอแคบเรียงเป็นคอลัมน์เดียว */
+:root{
+  --bg:#f5f7fa; --panel:#ffffff; --ink:#182030; --muted:#56627a; --line:#d7dde8;
+  --accent:#2c4bd6; --accent-soft:#e7ebfc; --warn:#8a5300; --warn-soft:#fdf0d5; --code:#eef1f7;
+  --display:"Anuphan","IBM Plex Sans Thai",sans-serif;
+  --body:"IBM Plex Sans Thai","Sarabun",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans Thai",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f131c; --panel:#171d29; --ink:#e4e8f1; --muted:#9aa5bb; --line:#2b3446;
+  --accent:#93a8ff; --accent-soft:#212a49; --warn:#f0c26b; --warn-soft:#33280f; --code:#10151f; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f131c; --panel:#171d29; --ink:#e4e8f1; --muted:#9aa5bb; --line:#2b3446;
+  --accent:#93a8ff; --accent-soft:#212a49; --warn:#f0c26b; --warn-soft:#33280f; --code:#10151f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 20px}
+.brand{font:700 18px var(--display);text-decoration:none;color:var(--ink)}
+.seg{display:flex;gap:4px;align-items:center;font-size:14px;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:3px 12px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;max-width:1160px;margin:0 auto;padding:24px 20px 80px}
+nav{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:14.5px}
+nav a{display:block;padding:3px 10px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{min-width:0}
+h1{font:700 34px/1.3 var(--display);margin:8px 0 10px;text-wrap:balance}
+h2{font:700 25px/1.35 var(--display);margin:56px 0 12px;padding-top:20px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font:700 18px/1.4 var(--display);margin:30px 0 8px}
+p,ul,ol{max-width:72ch}
+li{margin:2px 0}
+.lead{font-size:18px;color:var(--muted)}
+code{font-family:var(--mono);font-size:.86em;background:var(--code);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.ex{display:flex;gap:10px;align-items:flex-start;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.ex pre{margin:0;flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.65 var(--mono)}
+.ex button{font-size:12px;padding:1px 8px;flex:none}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 16px;margin:14px 0}
+.warn{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 14px;margin:12px 0}
+.warn code{color:var(--ink)}
+.note>p,.warn>p{margin:4px 0}
+.table{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--display);color:var(--muted)}
+article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+article h4{margin:0;font:500 17px var(--mono);color:var(--accent);overflow-wrap:anywhere}
+article .sum{margin:2px 0 8px;font-weight:600}
+article p{margin:6px 0}
+article ul{margin:4px 0;padding-left:20px}
+.lbl{font:700 13px var(--display);color:var(--muted);margin-top:10px}
+.search{width:100%;font:inherit;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.empty{color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;font-size:14px}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 11px}
+.flow b{color:var(--muted);font-weight:400}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:56px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:8px}
+  nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:6px}
+  nav a{border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+  h1{font-size:27px}
+  header.top{position:static}
+  html{scroll-padding-top:8px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#start">คู่มือ pstack</a>
+  <div class="seg" role="group" aria-label="เลือกเครื่องมือที่ใช้">
+    <span>ฉันใช้</span>
+    <button type="button" id="m-cc" aria-pressed="true">Claude Code</button>
+    <button type="button" id="m-cur" aria-pressed="false">Cursor</button>
+  </div>
+</header>
+
+<div class="wrap">
+<nav aria-label="สารบัญ">
+  <a href="#start">pstack คืออะไร</a>
+  <a href="#install">ติดตั้งและงานแรก</a>
+  <a href="#concept">วิธีทำงานและศัพท์</a>
+  <a href="#prompt">วิธีเขียน prompt</a>
+  <a href="#pick">สถานการณ์ไหนใช้อะไร</a>
+  <a href="#commands">คำสั่งทั้ง 36 ตัว</a>
+  <a href="#playbooks">Playbook ทั้ง 22</a>
+  <a href="#flows">ตัวอย่างงานจริง</a>
+  <a href="#principles">Principle ทั้ง 24</a>
+  <a href="#config">ตั้งค่าโมเดลและค่าใช้จ่าย</a>
+  <a href="#extra">Agent, Benny, ของนอก pstack</a>
+  <a href="#fix">แก้ปัญหาและข้อผิดพลาด</a>
+</nav>
+
+<main>
+
+<section id="start">
+<h1>ใช้ pstack ให้เป็น ตั้งแต่ติดตั้งจนปล่อยงานข้ามคืน</h1>
+<p class="lead">pstack คือชุด skill สำหรับ AI coding agent ที่บังคับให้ agent ทำงานแบบวิศวกร คือเข้าใจก่อนแก้ พิสูจน์ด้วยการรันจริง และเขียนโค้ดให้น้อยแต่ดี สร้างโดย Lauren Tan (poteto)</p>
+<div class="note">
+<p><strong>จำแค่นี้ก่อนก็ใช้ได้:</strong> พิมพ์ <code>/poteto-mode</code> ตามด้วย <em>สิ่งที่อยากได้</em> และ <em>วิธีรู้ว่าเสร็จ</em> ที่เหลือ pstack เลือกขั้นตอนและเรียกคำสั่งอื่นให้เอง</p>
+</div>
+<div class="ex"><pre>/poteto-mode export เขียนแถวซ้ำเวลา retry เกิดกลางทาง repro ให้ได้ก่อน แล้วค่อยแก้และ verify</pre></div>
+<p>ตัวอย่างในคู่มือนี้เขียนเป็นภาษาไทยผสมศัพท์อังกฤษ เอกสารต้นฉบับเขียนตัวอย่างเป็นภาษาอังกฤษทั้งหมดและไม่ได้พูดถึงภาษาอื่น ถ้าพิมพ์ไทยแล้วมันเลือก playbook ผิด ให้ใช้วลีอังกฤษที่ระบุไว้ในหัวข้อ <a href="#playbooks">Playbook</a></p>
+</section>
+
+<section id="install">
+<h2>ติดตั้งและงานแรก</h2>
+<h3>1. ติดตั้ง</h3>
+<div data-only="cc">
+<div class="ex"><pre>/plugin marketplace add cursor/plugins</pre></div>
+<div class="ex"><pre>/plugin install pstack@cursor-plugins</pre></div>
+<p>ทุกคำสั่งใน Claude Code มี prefix <code data-fixed>pstack:</code> เช่น <code data-fixed>/pstack:poteto-mode</code> หน้านี้เติมให้แล้ว</p>
+<p>Claude Code ปิด auto-update ของ marketplace ภายนอกไว้ ถ้าจะเปิดให้พิมพ์ <code>/plugin</code> → แท็บ <b>marketplaces</b> → <code>cursor-plugins</code> → <b>enable auto-update</b> หรืออัปเดตเองด้วย <code>claude plugin update pstack@cursor-plugins</code></p>
+</div>
+<div data-only="cur" hidden>
+<div class="ex"><pre>/add-plugin pstack</pre></div>
+<p>หรือติดตั้งจากเมนู Customize ที่ sidebar ถ้าอยากได้ <code>/deslop</code>, <code>control-cli</code>, <code>control-ui</code> ให้ติดตั้ง plugin <code>cursor-team-kit</code> เพิ่มด้วย</p>
+</div>
+<p>แค่ติดตั้งยังไม่มีอะไรเปลี่ยน จนกว่าคุณจะพิมพ์เรียกคำสั่ง</p>
+
+<h3>2. ตั้งค่าโมเดล</h3>
+<div class="ex"><pre>/setup-pstack</pre></div>
+<p>มันจะตรวจว่าคุณใช้โมเดลอะไรได้ ถามงบ reasoning (<code>large</code>, <code>medium</code>, <code>small</code>) แล้วเขียนไฟล์ <code>~/.cursor/rules/pstack-models.mdc</code> จากนั้นจะเสนอสร้าง verification skill และ formal verification skill ให้โปรเจกต์อย่างละหนึ่งครั้ง</p>
+<ul>
+<li>มือใหม่ <strong>ตอบรับ verification skill</strong> เพราะ agent ที่ตรวจงานตัวเองได้จะทำจนผ่านเอง ไม่โยนกลับมาให้คุณตรวจ</li>
+<li>ตอบรับ formal verification เฉพาะโค้ดที่มี concurrency, retry, state machine หรือ parser</li>
+<li><strong>เปิดแชตใหม่</strong>หลังตั้งค่าเสร็จ ค่าโมเดลมีผลกับ session ใหม่เท่านั้น</li>
+</ul>
+
+<h3>3. ลองงานแรก (เลือกงานจริงที่เล็ก)</h3>
+<div class="ex"><pre>/poteto-mode เพิ่ม flag --json ให้คำสั่งนี้ output แบบ text ต้องเหมือนเดิมทุก byte แล้ว verify ทั้งสองแบบ</pre></div>
+<p>สังเกต todo list ข้อแรก ๆ คือขั้นตอนของ playbook ที่ถูกเลือก (งานนี้คือ Feature) ถ้าเห็นแบบนี้แปลว่าใช้เป็นแล้ว หลังจากนั้นพิมพ์ต่อสั้น ๆ ได้ เช่น <code>ทำเลย</code>, <code>ทำต่อ</code>, <code>ทำจนกว่าจะเสร็จ</code></p>
+
+<h3>ให้ poteto-mode ทำงานต่อเนื่องหลายข้อความ</h3>
+<div data-only="cc"><p>การเรียก <code>/poteto-mode</code> ปกติแนบ skill ไปกับข้อความนั้น Custom Mode ที่เอกสารพูดถึงเป็นฟีเจอร์ของ Cursor ใน Claude Code ให้ขึ้นต้นงานใหม่ทุกงานด้วย <code>/poteto-mode</code></p></div>
+<div data-only="cur" hidden><p>เลือก <code>/poteto-mode</code> จากเมนู <code>/</code> แล้วกด <b>Option+Enter</b> (Mac) หรือ <b>Alt+Enter</b> (Windows) จะกลายเป็น Custom Mode ที่ค้างทุก turn จนกว่าจะออก ใช้ได้ใน Agents Window และ CLI ถ้ากด Enter ธรรมดา skill แนบแค่ข้อความเดียว</p></div>
+
+<div data-only="cc">
+<h3>สิ่งที่ต่างจาก Cursor</h3>
+<ul>
+<li>ฟีเจอร์เฉพาะ Cursor เช่น Automations, Bugbot, cloud agent จะถูกข้ามพร้อมบรรทัดแจ้ง <code data-fixed>Skipped in Claude Code: ...</code></li>
+<li>subagent ที่ Cursor รันบน cloud จะรันใน git worktree บนเครื่องคุณแทน</li>
+<li>ที่นั่งโมเดลที่ไม่ใช่ Claude (เช่น Gemini) จะใช้โมเดลของแชตหลัก ความหลากหลายของ review panel จึงน้อยกว่า</li>
+<li><code>/deslop</code>, <code>control-cli</code>, <code>control-ui</code> มาจาก <code>cursor-team-kit</code> ซึ่ง marketplace ฝั่ง Claude Code ของ repo นี้ไม่ได้ให้มา ให้สั่งเป็นคำพูดแทน เช่น "ลบคอมเมนต์เล่าเรื่อง guard ที่ไม่จำเป็น และการแก้ที่ไม่เกี่ยวออก"</li>
+</ul>
+</div>
+</section>
+
+<section id="concept">
+<h2>วิธีทำงานและศัพท์ที่ต้องรู้</h2>
+<div class="flow" aria-label="ลำดับการทำงานของ poteto-mode">
+<span>คุณบอกเป้าหมาย</span><b>→</b><span>อ่าน principle</span><b>→</b><span>เลือก playbook</span><b>→</b><span>ลง todo list</span><b>→</b><span>เรียก skill ตามขั้น</span><b>→</b><span>verify และรายงานพร้อมหลักฐาน</span>
+</div>
+<div class="table"><table>
+<tr><th>ชิ้นส่วน</th><th>คืออะไร</th><th>คุณพิมพ์เรียกไหม</th></tr>
+<tr><td><b>Skill / command</b> (36)</td><td>ความสามารถหนึ่งอย่าง เช่น <code>/how</code>, <code>/arena</code></td><td>ได้ ด้วย <code>/ชื่อ</code></td></tr>
+<tr><td><b>Playbook</b> (22)</td><td>ขั้นตอนสำเร็จรูปตามประเภทงาน อยู่ข้างใน poteto-mode</td><td>ไม่มี slash command ใช้การบรรยายงาน</td></tr>
+<tr><td><b>Principle</b> (24)</td><td>กฎข้อเดียวสั้น ๆ ใช้กำหนดการตัดสินใจ</td><td>ปกติไม่ แค่เอ่ยชื่อเพื่อดึง agent กลับทาง</td></tr>
+<tr><td><b>Subagent</b> (2)</td><td>agent ลูกที่ถูกแตกไปทำงานย่อย</td><td>ปกติ pstack เรียกเอง</td></tr>
+</table></div>
+<h3>ศัพท์สำหรับคนเพิ่งเริ่ม</h3>
+<div class="table"><table>
+<tr><th>คำ</th><th>ความหมาย</th></tr>
+<tr><td>repro</td><td>ทำให้บั๊กเกิดซ้ำให้เห็นได้</td></tr>
+<tr><td>verify / หลักฐาน</td><td>พิสูจน์กับของจริง เช่น รันคำสั่ง อ่านค่าที่ถูกเขียน ถ่ายภาพหน้าจอ คำว่า "compile ผ่าน" ไม่นับ</td></tr>
+<tr><td>PR / draft PR</td><td>Pull request คำขอรวมโค้ด draft คือยังไม่พร้อมให้ merge</td></tr>
+<tr><td>CI</td><td>การตรวจอัตโนมัติบน server เช่น test, lint</td></tr>
+<tr><td>worktree</td><td>สำเนา working directory อีกชุดของ repo เดียวกัน ทำให้หลาย agent ไม่เขียนทับกัน</td></tr>
+<tr><td>stack</td><td>PR หลายตัวที่ต่อกันเป็นชั้น ตัวบนพึ่งตัวล่าง</td></tr>
+<tr><td>panel / runner</td><td>หลายโมเดลทำงานหรือรีวิวเรื่องเดียวกันแบบขนาน</td></tr>
+<tr><td>slop</td><td>ของที่ AI ผลิตแบบขยะ เช่น คอมเมนต์เล่าเรื่อง โค้ดกันเหนียว ภาษาฟุ่มเฟือย</td></tr>
+</table></div>
+<h3>เรื่องความปลอดภัยที่ต้องรู้ก่อนใช้</h3>
+<div class="warn">
+<p><code>/poteto-mode</code> ตั้งใจทำงานโดยไม่ถามบ่อย งานที่ย้อนกลับได้<strong>รวมถึงการกระทำภายนอก</strong> เช่น โพสต์ในแชตทีม อัปเดต ticket หรือเริ่ม eval จะทำเลย ถ้าไม่ต้องการ ให้เขียนห้ามใน prompt</p>
+<p>จะหยุดถามเสมอก่อน: force-push branch ที่แชร์กัน, deploy, ลบข้อมูล, ส่งข้อความถึงลูกค้า</p>
+<p>คำว่า "ไปนอนแล้ว", "อย่าหยุด", "ทำจนเสร็จ" คือการอนุญาตให้ทำต่อเองโดยไม่รอคุณ</p>
+</div>
+</section>
+
+<section id="prompt">
+<h2>วิธีเขียน prompt</h2>
+<p>ไม่ต้องเขียน spec ใส่ได้สูงสุด 5 อย่าง อย่างละประโยค</p>
+<div class="table"><table>
+<tr><th>ใส่อะไร</th><th>ตัวอย่าง</th></tr>
+<tr><td><b>เป้าหมาย</b> อะไรพัง หรืออยากได้อะไร</td><td>export CSV ทำแถวสุดท้ายหายตั้งแต่ deploy เมื่อวาน</td></tr>
+<tr><td><b>เกณฑ์ว่าเสร็จ</b> ต้องผ่านหรือไม่ผ่านได้ชัด</td><td>fixture 60k แถวต้อง export ครบทุกแถว</td></tr>
+<tr><td><b>หลักฐานที่อยากเห็น</b></td><td>ขอจำนวนแถวก่อนและหลังแก้</td></tr>
+<tr><td><b>สิ่งที่คุณรู้แล้ว</b></td><td>job id ที่ fail คือ 4812</td></tr>
+<tr><td><b>ข้อจำกัดจริง</b></td><td>repro ก่อน / ยังห้ามแก้โค้ด / พฤติกรรมห้ามเปลี่ยน / ให้ฉันรีวิวก่อนไปต่อ</td></tr>
+</table></div>
+<div class="ex"><pre>/poteto-mode export CSV ทำแถวสุดท้ายหายตั้งแต่ deploy เมื่อวาน job id ที่ fail คือ 4812 repro ก่อนแล้วค่อยแก้ เสร็จคือ fixture 60k แถว export ครบ ขอจำนวนแถวก่อนและหลัง</pre></div>
+<h3>สิ่งที่ไม่ควรใส่</h3>
+<ul>
+<li><strong>วิธีทำ</strong> บอกผลที่ต้องการ ปล่อยให้ agent หาทางที่อาจดีกว่า</li>
+<li><strong>รายชื่อ skill เรียงลำดับ</strong> เช่น "ใช้ architect แล้ว arena แล้ว interrogate" playbook จัดลำดับอยู่แล้ว การเขียนเองมักทำให้ขั้นตอนหายหรือสลับ</li>
+<li><strong>ทฤษฎีสาเหตุของคุณ (ในรอบแรก)</strong> จะทำให้ agent ค้นแค่จุดที่คุณชี้ ให้มันสรุปปัญหาเองก่อน</li>
+</ul>
+<h3>คุยต่อยังไง</h3>
+<ul>
+<li>เปลี่ยนเรื่อง ให้พิมพ์ <b>"new task"</b> หรือ "งานใหม่" ไม่งั้นคำถามอาจถูกมองเป็นขั้นต่อไปของงานเดิม</li>
+<li>รายงานบั๊กยาวหรือมั่ว ให้สั่ง "อ่าน thread นี้ สรุปปัญหาด้วยคำของคุณเอง ยังไม่ต้องแก้โค้ด" ถ้าเข้าใจผิดจะแก้ได้ด้วยข้อความเดียว</li>
+<li>ออกนอกทาง ให้แก้ในบรรทัดเดียว เช่น "ผมบอกว่าให้ repro ยังไม่ได้ให้แก้"</li>
+</ul>
+</section>
+
+<section id="pick">
+<h2>สถานการณ์ไหนใช้อะไร</h2>
+<p>ไม่แน่ใจเมื่อไหร่ ถาม <code>/poteto-help</code> ได้ หรือใช้ <code>/poteto-mode</code> เป็นค่าเริ่มต้น</p>
+<div class="table"><table>
+<tr><th>คุณกำลัง...</th><th>ใช้</th></tr>
+<tr><td>เพิ่งเริ่ม ไม่รู้จะใช้อะไร</td><td><code>/poteto-help</code></td></tr>
+<tr><td>มีงานที่ต้องทำให้ดี (บั๊ก, ฟีเจอร์, refactor, perf)</td><td><code>/poteto-mode</code></td></tr>
+<tr><td>กลัว agent เข้าใจผิด</td><td><code>/in-your-own-words</code></td></tr>
+<tr><td>อยากให้ prompt คมขึ้น</td><td><code>/sharpen</code></td></tr>
+<tr><td>ไม่รู้จะเรียกสิ่งที่อยากสร้างว่าอะไร</td><td><code>/reframe</code></td></tr>
+<tr><td>ไม่รู้ว่าโค้ดส่วนนี้ทำงานยังไง</td><td><code>/how</code></td></tr>
+<tr><td>อยากรู้ว่าทำไมถึงเขียนแบบนี้</td><td><code>/why</code></td></tr>
+<tr><td>อยากเข้าใจจริง ๆ ไม่ใช่แค่อ่านสรุป</td><td><code>/teach</code></td></tr>
+<tr><td>กลับมาทำงานเดิมในแชตใหม่</td><td><code>/recall</code></td></tr>
+<tr><td>เพิ่งกลับมาที่แชตที่ปล่อยรันไว้</td><td><code>/ketchup</code> หรือ <code>/ketchup-video</code></td></tr>
+<tr><td>อ่านคำตอบแล้วไม่รู้เรื่อง</td><td><code>/bro</code></td></tr>
+<tr><td>กำลังจะเขียนโค้ดที่ข้ามหลาย module</td><td><code>/architect</code></td></tr>
+<tr><td>การตัดสินใจสำคัญ อยากได้หลายแบบมาเทียบ</td><td><code>/arena</code></td></tr>
+<tr><td>ต้องตรวจหลายส่วนพร้อมกัน</td><td><code>/swarm</code></td></tr>
+<tr><td>อยากให้มีคนพยายามทำให้โค้ดเราพัง</td><td><code>/interrogate</code></td></tr>
+<tr><td>diff เล็กแต่ไม่ไว้ใจ</td><td><code>/blast-radius</code></td></tr>
+<tr><td>แก้บั๊กที่เขียน test ได้ง่าย</td><td><code>/tdd</code></td></tr>
+<tr><td>วัดความเร็วได้ตัวเลขมา</td><td><code>/benchmark-checklist</code></td></tr>
+<tr><td>เก็บกวาดก่อนส่งรีวิว</td><td><code>/no-comments</code>, <code>/unslop</code></td></tr>
+<tr><td>งานใหญ่ หรือจะทิ้งให้ทำตอนไม่อยู่</td><td><code>/figure-it-out</code>, <code>/show-me-your-work</code></td></tr>
+<tr><td>โปรเจกต์ไม่มีวิธีให้ agent ทดสอบแอปเอง</td><td><code>/create-verification-skill</code></td></tr>
+<tr><td>agent ทำผิดเรื่องเดิมซ้ำ ๆ</td><td><code>/correct</code></td></tr>
+</table></div>
+<h3>คู่ที่มักสับสน</h3>
+<div class="table"><table>
+<tr><th>คู่</th><th>ต่างกันยังไง</th></tr>
+<tr><td><code>/how</code> · <code>/why</code> · <code>/teach</code></td><td>โค้ดทำอะไร · ทำไมเป็นแบบนี้ · รวมสองอย่างแล้วสอนให้เข้าใจ</td></tr>
+<tr><td><code>/arena</code> · <code>/swarm</code></td><td>ทุกคนได้โจทย์เดียวกันแล้วรวมของดี · แบ่งงานคนละส่วน (หรือแข่งกัน) แล้วรวมเป็นรายงาน</td></tr>
+<tr><td><code>/interrogate</code> · <code>/blast-radius</code></td><td>รีวิวตัว diff · หาความพังที่อยู่นอก diff</td></tr>
+<tr><td><code>/recall</code> · <code>/ketchup</code> · Session pickup</td><td>กู้บริบทข้ามหลายแชต · เฉพาะแชตนี้ตั้งแต่ข้อความล่าสุด · รับช่วงแชตหรือ branch ใดโดยเฉพาะ</td></tr>
+<tr><td><code>/reflect</code> · <code>/correct</code> · <code>/no-prose</code></td><td>แก้ skill จากบทเรียนใน session · แก้ repo ให้ผิดซ้ำไม่ได้ · ตัดเอกสารสั่ง agent ที่ไม่จำเป็น</td></tr>
+<tr><td><code>/figure-it-out</code> · Autonomous run</td><td>ออกแบบกระบวนการสำหรับงานใหญ่ · ขับงานเดียวจนถึงเกณฑ์เสร็จ</td></tr>
+</table></div>
+</section>
+
+<section id="commands">
+<h2>คำสั่งทั้ง 36 ตัว</h2>
+<p>ปุ่ม "คัดลอก" ก๊อปตัวอย่างไปวางได้เลย เปลี่ยน path ชื่อ และเกณฑ์เสร็จให้เป็นของคุณ</p>
+<input class="search" id="q" type="search" placeholder="ค้นหาคำสั่ง playbook หรือ principle เช่น บั๊ก, review, ข้ามคืน" aria-label="ค้นหา">
+<p class="empty" id="empty" hidden>ไม่พบรายการที่ตรง ลองคำอื่นหรือลบช่องค้นหา</p>
+<div id="cmd-list"></div>
+</section>
+
+<section id="playbooks">
+<h2>Playbook ทั้ง 22</h2>
+<p>Playbook ไม่ใช่คำสั่ง พิมพ์ <code>/poteto-mode</code> แล้วบรรยายงาน มันเลือกให้ ถ้างานใหญ่ ตัดข้ามหลายส่วน หรือไม่ตรง playbook ไหนเลย จะส่งไป <code>/figure-it-out</code></p>
+<div id="pb-list"></div>
+</section>
+
+<section id="flows">
+<h2>ตัวอย่างงานจริงตั้งแต่ต้นจนจบ</h2>
+
+<h3>ก. แก้บั๊ก production ในโค้ดที่ไม่คุ้น</h3>
+<ol>
+<li>ให้สรุปปัญหาก่อน ยังไม่แก้<div class="ex"><pre>/poteto-mode อ่าน issue นี้ สรุปปัญหาจริง ๆ เป็นภาษาง่าย ๆ ยังไม่ต้องแก้โค้ด</pre></div></li>
+<li>ทำความเข้าใจระบบ<div class="ex"><pre>/how ระบบกันแจ้งเตือนซ้ำของเราทำงานยังไง</pre></div></li>
+<li>แก้ โดยบังคับ repro<div class="ex"><pre>/poteto-mode new task. ผู้ใช้ได้แจ้งเตือนสองครั้งหลัง retry repro ก่อน แล้วแก้และ verify ขอ output ตอน fail และตอนผ่าน</pre></div></li>
+<li>เช็กผลกระทบ<div class="ex"><pre>/blast-radius การแก้นี้กระทบอะไรนอก diff บ้าง</pre></div></li>
+<li>เปิด PR แล้วดูแลจนเขียว<div class="ex"><pre>/poteto-mode เปิด PR commit เล็กเรียงลำดับ ใส่หลักฐานใน description แล้ว babysit this pr</pre></div></li>
+</ol>
+
+<h3>ข. สร้างฟีเจอร์ใหม่ที่การออกแบบสำคัญ</h3>
+<ol>
+<li><div class="ex"><pre>/sharpen เพิ่ม rate limiting ให้ webhook จากภายนอก</pre></div></li>
+<li><div class="ex"><pre>/poteto-mode เราต้องมี rate limiting ให้ webhook จากภายนอก /architect ก่อน คำถามที่ยังเปิดอยู่ให้ตอบด้วย prototype ให้ฉันรีวิวก่อนไปต่อ</pre></div></li>
+<li>พอใจ design แล้วค่อยขอแผน<div class="ex"><pre>/poteto-mode แปลง design นี้เป็นแผน PR เล็กที่ตรวจได้ แต่ละตัวมีขั้น verify ของตัวเอง</pre></div></li>
+<li>สั่งทำ<div class="ex"><pre>/poteto-mode ทำตามแผน PR แรก</pre></div></li>
+<li><div class="ex"><pre>/interrogate ทั้ง branch แบบจับผิดจริงจัง ยังไม่ต้องแก้ ไม่เอาเรื่องจุกจิกถ้าไม่ใช่บั๊กหรือ regression</pre></div></li>
+</ol>
+
+<h3>ค. Refactor โดยพฤติกรรมห้ามเปลี่ยน</h3>
+<div class="ex"><pre>/poteto-mode ย้าย parsing ไปรวมที่ module เดียว พฤติกรรมห้ามเปลี่ยนเลย บันทึก output ปัจจุบันก่อน แล้วพิสูจน์ว่าหลังแก้เหมือนเดิม</pre></div>
+
+<h3>ง. ปล่อยทำข้ามคืน</h3>
+<p>ก่อนเปิด loop ต้องครบ 4 ข้อ: เคยทำงานนี้หรือดู agent ทำมาแล้วหนึ่งรอบ, agent มีเครื่องมือตรวจแบบเดียวกับคุณ, ทุกขั้นพิสูจน์ผลและหยุดสายงานได้, อ่าน transcript แล้วแก้ความผิดที่เกิดซ้ำแล้ว</p>
+<div class="ex"><pre>/poteto-mode ผมจะไปนอนแล้ว ย้ายทุก caller ไปใช้ parser ใหม่ ใน worktree ใหม่จาก main
+เสร็จคือไม่เหลือ caller เก่า fixture ของ parser ผ่านหมด และลบ API เก่าแล้ว
+เก็บ decision log ไม่ต้องถามก่อน commit
+/loop จนเสร็จ ถ้าติดจริง ๆ เกินสองสามชั่วโมง ให้หยุดแล้วเขียนว่าติดอะไร</pre></div>
+<p>เช้ามาตรวจ อ่านหัวข้อ <b>Attention</b> ท้ายคำตอบก่อน</p>
+<div class="ex"><pre>/show-me-your-work สรุปว่าเมื่อคืนทำอะไรไปบ้าง</pre></div>
+<div class="warn"><p>ระยะเวลาไม่ใช่เกณฑ์เสร็จ "ทำสัก 4 ชั่วโมง" ไม่มีอะไรให้ตรวจ ต้องให้เกณฑ์ที่ผ่านหรือไม่ผ่านได้</p></div>
+</section>
+
+<section id="principles">
+<h2>Principle ทั้ง 24</h2>
+<p><code>/poteto-mode</code> อ่านสารบัญ principle ตอนเริ่มงาน และบอกในคำตอบว่าข้อไหนเปลี่ยนการตัดสินใจอะไร คุณใช้ชื่อมันเพื่อ <strong>บังคับทิศ</strong> เช่น</p>
+<div class="ex"><pre>apply prove it works. รัน import จริงแล้วขอดู record ที่ถูกเขียน</pre></div>
+<div class="ex"><pre>use subtract before you add. ลบ adapter ที่เลิกใช้ก่อน แล้วค่อยออกแบบส่วนที่เหลือ</pre></div>
+<p>โหลดกฎฉบับเต็มข้อเดียวได้ด้วย <code>/principle-&lt;ชื่อ&gt;</code> เช่น <code>/principle-prove-it-works</code> ไม่ต้องท่อง กลับมาดูเมื่อเจอ agent ทำสิ่งที่ชื่อในนี้ป้องกันได้</p>
+<div id="pr-list"></div>
+</section>
+
+<section id="config">
+<h2>ตั้งค่าโมเดลและค่าใช้จ่าย</h2>
+<p>ค่าเริ่มต้น (เท่ากับงบ <code>large</code>):</p>
+<div class="table"><table>
+<tr><th>บทบาท</th><th>โมเดลเริ่มต้น</th></tr>
+<tr><td>เขียนโค้ด (feature, refactor, bug fix, perf, hillclimb), งานเขียน, การตัดสินใจ</td><td>Opus 5.5 ระดับ xhigh</td></tr>
+<tr><td>swarm workers, งานแก้เชิงกลไก, verification</td><td>Opus 5.5 ระดับ high</td></tr>
+<tr><td>arena runners และ interrogate reviewers (panel)</td><td>Fable 5.2, Opus 5.5, Gemini 4 Neon</td></tr>
+</table></div>
+<ul>
+<li><code>medium</code> ลดทุกบทบาทลง 1 ระดับ <code>small</code> ลด 2 ระดับ ไม่มีบทบาทไหนเกิน xhigh</li>
+<li>Fable 5.2 รันนอก panel เฉพาะเมื่อคุณระบุชื่อ หรือ Opus 5.5 ทำโจทย์เดิมไม่ผ่านสองครั้ง</li>
+<li>ค่า <code>auto</code> หรือ <code>inherit-parent</code> คือใช้โมเดลของแชตหลัก ไม่ใช่ชื่อโมเดล</li>
+<li>บทบาท panel เป็นรายการ หนึ่งชื่อ = หนึ่ง subagent</li>
+<li>ลบบรรทัดไหนในไฟล์ บทบาทนั้นกลับไปใช้ค่าเริ่มต้น ถ้าค่าเริ่มต้นของ pstack เปลี่ยน ให้รัน <code>/setup-pstack</code> ใหม่</li>
+</ul>
+<h3>ประหยัด token</h3>
+<p>pstack ใช้ token เพิ่มกับ subagent และ review panel นั่นคือราคาของความละเอียด ถ้าอยากจ่ายน้อยลง: เลือกงบเล็กลงหรือโมเดลถูกลง, ตั้งบทบาทเป็น <code>inherit-parent</code> (เมื่อแชตหลักใช้โมเดลถูก), ตัด panel ให้สั้น และอย่าใช้ <code>/poteto-mode</code> กับงานแก้เล็ก ๆ ที่เห็นชัดอยู่แล้ว</p>
+<h3>ต้องออกแบบละเอียดแค่ไหน</h3>
+<p>งานส่วนใหญ่ไม่ต้องใช้เครื่องมือออกแบบเลย</p>
+<ul>
+<li>แก้เล็ก เสร็จแล้วแต่ไม่มั่นใจ → <code>/interrogate</code></li>
+<li>ข้ามขอบเขตฟังก์ชัน หรือย้ายความเป็นเจ้าของ → <code>/architect</code></li>
+<li>เรื่องตัดสินใจเดี่ยว เช่น ชื่อ รูปแบบ อัลกอริทึม → <code>/arena</code></li>
+<li>ตรวจครอบคลุมหลายส่วน → <code>/swarm</code></li>
+<li>คำถามที่รันแล้วรู้คำตอบ → ทำ prototype ไม่ต้องเถียง</li>
+<li>ย้อนกลับแพง → <code>/architect</code> แล้ว <code>/interrogate</code> ก่อนปล่อย</li>
+<li>หลาย PR → เขียนแผน หลัง design นิ่งแล้ว</li>
+</ul>
+</section>
+
+<section id="extra">
+<h2>Agent, Benny และของที่อยู่นอก pstack</h2>
+<h3>Subagent สองตัว</h3>
+<ul>
+<li><code data-fixed>poteto-agent</code> ตัวรับงานย่อยระหว่างรัน poteto-mode อ่าน skill และ principle ก่อนทำงาน ห้ามใช้เป็นตัวรัน playbook เอง ถ้าอยากให้ subagent ของคุณทำงานสไตล์เดียวกันให้ระบุชื่อนี้ (ใน Claude Code คือ <code data-fixed>pstack:poteto-agent</code>)</li>
+<li><code data-fixed>comment-sicko</code> ผู้รีวิวที่เกลียดคอมเมนต์ ปกติเรียกผ่าน <code>/no-comments</code></li>
+</ul>
+<h3>Benny: ระบบรับแจ้งบั๊กจาก Slack อัตโนมัติ (Cursor เท่านั้น)</h3>
+<p>ชุด automation ที่มากับ pstack แต่ปิดอยู่ ไม่ใช่ slash command ตัวแรกคัดแยกรายงานใน Slack และเปิด ticket เฉพาะบั๊กใหม่ที่ชัดเจน ตัวที่สอง repro ผ่าน UI จริงสองครั้ง แล้วอาจเปิด <b>draft PR</b> เมื่อมีหลักฐานก่อนและหลัง ไม่ merge ไม่ deploy</p>
+<p>ต้องมี: ช่อง Slack, issue tracker, control skill ของแอป และ feature map ตั้งค่าโดยชี้ Cursor ไปที่ไฟล์ <a href="https://github.com/cursor/plugins/blob/main/pstack/automations/benny/FOR_AGENTS.md"><code data-fixed>automations/benny/FOR_AGENTS.md</code></a> แล้วบอก repo เป้าหมาย</p>
+<h3>คำสั่งที่เจอในเอกสารแต่ไม่ใช่ของ pstack</h3>
+<div class="table"><table>
+<tr><th>คำสั่ง</th><th>มาจาก</th><th>ทำอะไร</th></tr>
+<tr><td><code data-fixed>/loop</code></td><td>built-in (Cursor และ Claude Code มีของตัวเอง)</td><td>ปลุก agent ซ้ำจนเกณฑ์เสร็จผ่าน</td></tr>
+<tr><td><code data-fixed>/deslop</code>, <code data-fixed>control-cli</code>, <code data-fixed>control-ui</code></td><td>plugin <code data-fixed>cursor-team-kit</code></td><td>ล้าง slop ในโค้ด และควบคุม CLI หรือ UI เพื่อ verify</td></tr>
+<tr><td><code data-fixed>/create-skill</code>, <code data-fixed>/automate</code>, <code data-fixed>/in-cloud</code></td><td>Cursor built-in</td><td>เขียน skill, สร้าง automation, ส่งงานขึ้น cloud</td></tr>
+</table></div>
+<p>pstack ไม่มี skill วางแผนโดยตั้งใจ ถ้าต้องการแผนให้ขอ <code>/poteto-mode</code> (Multi-phase plan) หรือใช้ Plan Mode ของเครื่องมือ</p>
+</section>
+
+<section id="fix">
+<h2>แก้ปัญหาและข้อผิดพลาดที่พบบ่อย</h2>
+<div class="table"><table>
+<tr><th>อาการ</th><th>วิธีแก้</th></tr>
+<tr><td>ผ่านไปสองสาม turn แล้วเหมือนหลุดโหมด</td><td>skill แนบแค่ข้อความเดียว เรียก <code>/poteto-mode</code> ใหม่ หรือใช้ Custom Mode (Cursor)</td></tr>
+<tr><td>ถามคำถาม แต่ถูกทำเป็นขั้นต่อของงานเก่า</td><td>พิมพ์ "new task" หรือบอกว่า turn นี้ไม่ต้องใช้โหมด</td></tr>
+<tr><td>เปลี่ยนโมเดลแล้วไม่มีผล</td><td>เปิดแชตใหม่</td></tr>
+<tr><td>ค่าใช้จ่ายสูงกว่าคิด</td><td>ดูหัวข้อ <a href="#config">ประหยัด token</a></td></tr>
+<tr><td>skill ไม่ทำงานเองทั้งที่พูดถึง</td><td>มีแค่ <code>/setup-pstack</code> ที่โหลดจากคำพูดได้ ตัวอื่นต้องพิมพ์ หรือให้ poteto-mode เรียก</td></tr>
+<tr><td>agent หลายตัวเขียนทับกัน</td><td>สั่ง "แยก worktree คนละอันต่อหนึ่งงาน"</td></tr>
+<tr><td>รันข้ามคืนแล้วขยับแต่ไม่เสร็จอะไร</td><td>ให้ <code data-fixed>/loop</code> มีเกณฑ์ที่ผ่านหรือไม่ผ่าน ไม่ใช่ระยะเวลา</td></tr>
+<tr><td>บอกว่าสำเร็จเพราะ build เขียว</td><td>"apply prove it works ขอ output จริง ไม่ใช่ build log"</td></tr>
+</table></div>
+<h3>ข้อผิดพลาดที่ควรเลี่ยง</h3>
+<ul>
+<li>ไล่ชื่อ skill ใน prompt แทนการบอกเป้าหมาย</li>
+<li>เกณฑ์เสร็จคลุมเครือ เช่น "ทำให้ดีขึ้น"</li>
+<li>เปิดด้วยทฤษฎีสาเหตุของตัวเอง</li>
+<li>รับ design แรกเลย โดยไม่ขอ prototype หรือ <code>/architect</code></li>
+<li>ให้ AI รุมรีวิวแผนลอย ๆ ที่ยังไม่มีโค้ด</li>
+<li>เปิด loop ก่อนมีวิธี verify</li>
+<li>เชื่อตัวเลข benchmark โดยไม่ตรวจ</li>
+<li>แก้ความผิดเดิมในแชตซ้ำ ๆ แทนการใช้ <code>/correct</code></li>
+<li>ใช้ <code>/arena</code> กับงานที่ต้องการความครอบคลุม (ต้อง <code>/swarm</code>)</li>
+<li>แก้ skill ปนไปกับงานฟีเจอร์ ให้แยก PR</li>
+</ul>
+</section>
+
+<footer>
+<p>คู่มือภาษาไทยฉบับไม่เป็นทางการ เรียบเรียงจากเอกสารของ <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> เวอร์ชัน 0.15.51 โดย Lauren Tan (MIT License) หากคู่มือนี้ขัดกับไฟล์ <code data-fixed>SKILL.md</code> ให้ยึดไฟล์ต้นฉบับ</p>
+</footer>
+</main>
+</div>
+
+<script>
+// [ชื่อ, สรุป, ใช้เมื่อ, [ตัวอย่าง], ได้อะไรกลับมา, ข้อควรระวัง]
+const GROUPS = [
+["เริ่มต้นและจุดเข้าหลัก", [
+["poteto-mode","ประตูหลัก: รับเป้าหมาย เลือก playbook แล้วทำจนมีหลักฐาน","งานใดก็ตามที่ไม่เล็กจิ๋วและต้องการความละเอียด",["/poteto-mode หน้า list scroll เลื่อนเองทุก 750ms ทั้งที่ไม่ได้แตะ repro ก่อน แล้วแก้และ verify","/poteto-mode เช็ก PR 123 มีอะไรค้างอยู่ไหม"],"สรุปเป้าหมายก่อนเริ่ม, todo ตาม playbook, คำตอบสั้นที่บอกหลักฐานและ principle ที่ใช้","ทำงานอัตโนมัติสูง อ่านกรอบความปลอดภัยด้านบน"],
+["poteto-help","ผู้ช่วยแนะนำการใช้ pstack","เพิ่งเริ่ม หรือไม่รู้ว่าสถานการณ์นี้ควรใช้อะไร",["/poteto-help ควรใช้ skill ไหนรีวิว branch นี้","/poteto-help ทำยังไงให้ poteto-mode ค้างอยู่ทุก turn"],"คำตอบ, prompt พร้อมส่ง และลิงก์ต้นทาง","ตอบคำถามอย่างเดียว ไม่เริ่มงานให้ คุณต้องส่ง prompt เอง"],
+["setup-pstack","เลือกโมเดลต่อบทบาทและงบ reasoning","หลังติดตั้ง, อยากลดค่าใช้จ่าย, หรือค่าเริ่มต้นของ pstack เปลี่ยน",["/setup-pstack"],"ไฟล์กฎ ~/.cursor/rules/pstack-models.mdc และข้อเสนอสร้าง verification skill","มีผลกับแชตใหม่เท่านั้น"]
+]],
+["ทำให้คำสั่งชัดก่อนเริ่ม", [
+["in-your-own-words","ให้ agent เล่ากลับว่าเข้าใจเป้าหมายและปัญหาว่าอะไร","โจทย์ยาว ยุ่ง หรือเข้าใจผิดแล้วเสียหายแพง",["/in-your-own-words ลูกค้าบอกว่ารายงานช้า และบางทียอดไม่ตรง อยากแก้ก่อนปิดงบ"],"ข้อความสรุปให้คุณแก้ก่อนมีโค้ด",""],
+["sharpen","เขียน prompt ใหม่ให้ลึกขึ้นโดยงานไม่บวม","มี prompt แล้วแต่ไม่แน่ใจว่าเล็งถูก",["/sharpen เขียน migration guide สำหรับ config format v2"],"สิ่งที่มืออาชีพจะทำเพิ่ม, วัตถุดิบต้นทางที่ควรใช้, วิธีและเครื่องมือ, ตัวตรวจจากภายนอก แล้วตามด้วย prompt ใหม่","ไม่ทำงานให้ อ่านแล้วส่ง prompt ใหม่เอง"],
+["reframe","สอนศัพท์ผู้เชี่ยวชาญของสิ่งที่คุณกำลังสร้าง","เรียกชื่อสิ่งที่อยากได้ไม่ถูก จึงสั่ง agent ได้ไม่ชัด",["/reframe หน้า settings บางช่องเซฟทันที บางช่องต้องกด submit คนเลยทำข้อมูลที่แก้หาย"],"ศัพท์ 8-12 คำเรียงตามผลต่อการสร้าง พร้อมแหล่งอ้างอิงที่เปิดตรวจแล้ว, ศัพท์จากสาขาใกล้เคียง และคำบรรยายฉบับเขียนใหม่",""]
+]],
+["ทำความเข้าใจโค้ดและงานเดิม", [
+["how","อธิบายว่าระบบทำงานยังไง","ก่อนแก้โค้ดที่ไม่คุ้น หรือถามว่าของใหม่ควรอยู่ layer ไหน",["/how เรากันแจ้งเตือนซ้ำยังไง ตอนดึง subscriber มี N+1 ไหม","/how logic คิดส่วนลดใหม่ควรอยู่ package ไหน"],"คำอธิบายสถาปัตยกรรม ลำดับ runtime type หลัก และจุดที่ไม่ชัดเจน","อ่านอย่างเดียว"],
+["why","หาเหตุผลว่าทำไมถึงออกแบบแบบนี้ จากบันทึกจริง","สงสัยที่มาของตัวเลข การตัดสินใจ หรือ regression",["/why ทำไม retry limit ตั้งไว้ 5 เหตุผลนั้นยังใช้ได้อยู่ไหม"],"คำตอบอ้าง commit และบทสนทนาใน PR แยกส่วนที่อนุมานเอง และบอกว่าอะไรไม่มีบันทึก","ถ้าไม่มีใครเขียนเหตุผลไว้ คำตอบจะบอกตามนั้น"],
+["teach","สอนให้เข้าใจจริง โดยรวมผลจาก how และ why","รีวิว PR, รับช่วง subsystem หรืออยากให้ agent พิสูจน์ทางที่เลือก",["/teach สอนว่า PR นี้เปลี่ยน retry ยังไง ทำให้ผมเชื่อว่าแก้ที่ต้นเหตุ ไม่ใช่อาการ","/teach ทำไมไม่ใช้ queue คุณแลกอะไรกับอะไร"],"คำอธิบายภาษาง่าย ค่อย ๆ ต่อภาพทีละแผนภาพ ถามลงลึกต่อได้",""],
+["recall","กู้บริบทงานล่าสุดของคุณจากประวัติแชตและบันทึกส่วนกลาง","เปิดแชตใหม่เพื่อทำเรื่องเดิม หรือถามว่าค้างตรงไหน",["/recall งาน export สัปดาห์ที่แล้วถึงไหนแล้ว","/recall งาน virtualized list เมื่อวาน แล้วอ่านบั๊กรีพอร์ตนี้"],"สรุปสถานะ, thread พร้อมป้าย (merged, open PR ฯลฯ), ปัญหาที่เกิดซ้ำ และก้าวต่อไป","ค่าเริ่มต้นย้อน 7 วัน เฉพาะ workspace นี้ ถ้าจะต่อแชตใดโดยตรง ใช้ Session pickup"],
+["ketchup","เล่าว่าเกิดอะไรขึ้นในแชตนี้ตั้งแต่ข้อความล่าสุดของคุณ","กลับมาจากพัก ประชุม หรือปล่อยงานรันไว้",["/ketchup"],"ภาษาคนพร้อมภาพประกอบ และรายการที่รอคุณตัดสินใจ พร้อมข้อเสนอ หลักฐาน และความเสี่ยง","อ่านอย่างเดียว ไม่เปลี่ยนอะไร"],
+["ketchup-video","ketchup ในรูปวิดีโอสไลด์สั้นมีซับ","อยากดูมากกว่าอ่าน หรืองานมีหน้าตาที่เห็นได้",["/ketchup-video"],"วิดีโอไม่มีเสียง ไม่เกิน 10 สไลด์ และรายการรอตัดสินใจเป็นข้อความ","ต้อง render วิดีโอได้ ถ้าไม่ได้จะให้แค่รายการ"],
+["bro","พูดข้อความล่าสุดใหม่แบบคนคุยกัน","คำตอบเต็มไปด้วยศัพท์จนไม่รู้ว่าสรุปอะไร",["/bro"],"เวอร์ชันสั้น ง่าย ไม่มี jargon",""]
+]],
+["ออกแบบ ตัดสินใจ และรีวิว", [
+["architect","วาง type, signature และขอบเขต module ก่อนเขียนโค้ด","งานข้ามขอบเขตฟังก์ชัน หรือเขียนเลยจะล็อกรูปร่างผิด",["/architect ออกแบบ import pipeline ก่อนเขียนโค้ด ผมสนใจว่าฝั่งผู้เรียกใช้ยังไงที่สุด"],"design สองแบบ แล้วเลือกแบบที่ state มีเจ้าของเดียวและผู้เรียกต้องรู้น้อยที่สุด","อยากดูก่อนลงมือ ต้องบอกใน prompt"],
+["arena","ให้หลายตัวทำโจทย์เดียวกัน เลือกฐาน แล้วยกของดีมารวม","การตัดสินใจที่แก้ทีหลังแพง เช่น format, ชื่อ, อัลกอริทึม",["/arena เรื่องนี้ ขอ 5 candidate รูปแบบ cache key เปลี่ยนทีหลังแพงมาก","ถาม /arena เป็นความเห็นที่สองเกี่ยวกับแนวทางของเรา"],"ผลงานที่สังเคราะห์แล้ว และบันทึกว่าใช้ฐานไหน ยกอะไรมา ทิ้งอะไร ผล verify","ใช้ token มาก"],
+["swarm","กระจายงานหลายตัวแบบขนาน แล้วรวมเป็นรายงานเดียว","ตรวจหลาย package, ทดสอบหลายฟีเจอร์ หรือให้แข่งกันหาคำตอบ",["/swarm ตรวจทุก package ใต้ packages/ ด้วย check.sh ของมัน หนึ่ง worker ต่อ package สรุปเป็นรายงานเดียว"],"ตาราง PASS / ISSUES / BLOCKED พร้อมช่องว่างที่ยังไม่ได้ตรวจ","บน Cursor รันเป็น cloud agent บน Claude Code ใช้ worktree"],
+["interrogate","ให้หลายโมเดลพยายามทำให้โค้ดพัง","ก่อน merge งานสำคัญ หรือ diff ที่ยังไม่มั่นใจ",["/interrogate ทั้ง branch แบบจับผิด ยังไม่ต้องแก้ ไม่เอาเรื่องจุกจิกถ้าไม่ใช่บั๊กจริง"],"เฉพาะข้อพบที่รันพิสูจน์ได้ พร้อมคำสั่งและ output และรายการ Dropped ว่าทิ้งอะไรเพราะอะไร","ไม่แก้โค้ดให้ ใช้กับโค้ดจริงได้ผลกว่าแผนลอย ๆ"],
+["blast-radius","หาว่าการแก้นี้จะทำอะไรพังที่อื่น","diff เล็กที่ดูเสี่ยง เช่น แก้ shared util หรือ cache",["/blast-radius การเปลี่ยนวิธีล้าง cache นี้"],"ข้อเท็จจริงหนึ่งข้อที่ทำให้ปลอดภัย พร้อมการรันพิสูจน์ (หรือบอกว่ายังไม่พิสูจน์), ความเสี่ยง และสิ่งที่ตรวจแล้วปลอดภัย",""]
+]],
+["สร้าง ทดสอบ และเก็บกวาด", [
+["tdd","เขียน test ที่ fail ก่อน แล้วค่อยแก้","บั๊กที่มีทางเขียน test ในเครื่องได้ถูกและเร็ว",["/tdd implement","/tdd แก้บั๊กปัดเศษภาษีผิด"],"หลักฐาน test fail ก่อนแก้ และผ่านหลังแก้","ถ้าต้อง mock เปราะหรือ setup ใหญ่ มันจะข้ามแล้วใช้วิธีตรวจอื่น"],
+["typescript-best-practices","กฎ TypeScript: discriminated union, branded type, ห้าม as มั่ว ฯลฯ","ทำงานกับไฟล์ .ts หรือ .tsx",["/typescript-best-practices รีวิว type ของ module นี้"],"แนวทางและตัวอย่าง pattern ที่ใช้กับโค้ดคุณ","เอกสารบอกว่าไม่โหลดเอง ต้องพิมพ์เรียก"],
+["benchmark-checklist","ตรวจว่าตัวเลข performance เชื่อได้ไหม","ก่อนรายงานหรือตัดสินใจจาก speedup หรือ regression",["/benchmark-checklist ตรวจตัวเลขเร็วขึ้น 40% นี้ก่อนใส่ใน PR"],"คำตัดสิน เร็วขึ้น / ช้าลง / ไม่ต่างอย่างวัดได้ / สรุปไม่ได้ พร้อมจำนวนรอบ ช่วงค่า และคอขวด","การเลือกระหว่างตัวเลือกต้องรันอย่างน้อยฝั่งละ 5 รอบ"],
+["no-comments","ให้ผู้รีวิวที่ไม่ได้เขียนโค้ดมาลบคอมเมนต์ส่วนเกิน","ก่อนส่งรีวิว",["/no-comments the diff"],"จำนวนคอมเมนต์ที่ลบ, จุดที่ควร refactor และข้อเสนอเปลี่ยนข้อห้ามในคอมเมนต์เป็น type หรือ test","แก้ไฟล์จริง เก็บเฉพาะ license, doc ของ public API และเหตุจากของภายนอก"],
+["unslop","ลบสำนวน AI ออกจากข้อความ","README, PR description, อีเมล หรือคำตอบที่อ่านแล้วเยิ่นเย้อ",["/unslop ส่วนที่แก้ใน readme ไม่เอา em dash"],"ข้อความเดิมที่กระชับและตรงขึ้น","กฎเขียนมาสำหรับภาษาอังกฤษ"],
+["technical-writing","มาตรฐานเขียนเอกสารเทคนิคแบบหลายชั้น","เขียนหรือรีวิว doc, RFC, README, PR description, commit message",["/technical-writing รีวิวส่วนที่แก้ใน readme"],"เอกสารที่แยกประเภทชัด (tutorial, how-to, reference, explanation) อ่านรอบเดียวเข้าใจ","กฎระดับประโยคเน้นภาษาอังกฤษ"]
+]],
+["พิสูจน์ว่าใช้งานได้จริง", [
+["create-verification-skill","สร้าง skill ประจำโปรเจกต์ให้ agent ใช้แอปแบบผู้ใช้จริง","โปรเจกต์ยังไม่มีทางอัตโนมัติพิสูจน์พฤติกรรม UI, CLI หรือ API",["/create-verification-skill"],".cursor/skills/verify-<app>/ มีวิธี launch, ตรวจสุขภาพ, ขับแอป, เก็บหลักฐาน, เก็บกวาด และ feature map ที่ลองรันจริงแล้ว","เป็นของที่คุ้มที่สุดในคู่มือ ควร commit ให้ทั้งทีมใช้"],
+["maintain-verification-skill","ตรวจว่า feature map ยังตรงกับแอป","แอปเปลี่ยนไป เอกสารแนะนำรันอย่างน้อยวันละครั้ง",["/maintain-verification-skill"],"หนึ่งในสาม: clean, changed (PR เดียว), blocked","ไม่แก้โค้ด product ถ้าเจอ regression จะรายงาน"],
+["create-formal-verification-skill","พิสูจน์คุณสมบัติสำคัญด้วย model checker หรือ verifier","race, retry, state machine, parser หรือ unsafe code ที่ test เข้าไม่ถึง",["/create-formal-verification-skill ระบบ lease และ retry ของ job: job ห้ามรันพร้อมกันสองตัว"],"ผลตรวจ, ขอบเขตที่ครอบคลุม, counterexample ถ้าโค้ดผิด และ skill ไว้ตรวจซ้ำ","ผ่านหมายถึงผ่านใน model หรือขอบเขตที่กำหนด ไม่ใช่ทั้งระบบ"],
+["maintain-formal-verification-skill","ดึง formal verification ให้ตรงกับโค้ดปัจจุบัน","หลัง merge หรือ refactor ที่แตะโค้ดที่เคยตรวจ",["/maintain-formal-verification-skill"],"ต่อการตรวจแต่ละข้อ: in sync / updated / bug / blocked แยกว่าพังเพราะ model ล้าหลังหรือโค้ดผิดจริง","ต้องมี skill จากคำสั่ง create ก่อน"],
+["statechart","วาด TLA+ model หรือ Lean 4 proof เป็นแผนภาพ Mermaid","ให้ PM หรือ designer เห็นพฤติกรรมและจุดพังโดยไม่ต้องอ่าน spec",["/statechart สิ่งที่ผู้ใช้เห็นเมื่อแก้โน้ตตอน offline"],"แผนภาพ, สถานะที่ละเมิดกฎ และเส้นทางสั้นที่สุดไปสู่บั๊ก","ต้องมี Node 22.18+ (หรือ Bun, Deno) และรอบแรกต้องต่อเน็ตเพื่อติดตั้ง TLC"]
+]],
+["งานใหญ่และงานที่ไม่ได้นั่งเฝ้า", [
+["figure-it-out","ออกแบบกระบวนการทำงานที่ตรวจสอบย้อนได้ เมื่อไม่มี playbook ตรง","migration ใหญ่ งานหลายส่วน หรืองานที่คุณจะกลับมารีวิวทีหลัง",["/figure-it-out ย้ายทุก caller จาก store แบบ sync ไป async พฤติกรรมต้องเหมือนเดิม ผมจะกลับมาตรวจ"],"แผน phase, เกณฑ์เสร็จ, decision log และผล VERIFIED / NOT VERIFIED / INCONCLUSIVE","งานหลายชั่วโมงจะเสนอกรอบให้ดูก่อน"],
+["show-me-your-work","บันทึกการตัดสินใจเป็นตาราง TSV หนึ่งแถวต่อหนึ่งเรื่อง","งานยาว งานข้ามคืน หรือต้องให้คนรีวิวเชื่อผลได้",["/show-me-your-work เก็บ decision log ไว้ให้ผมรีวิว","/show-me-your-work เมื่อคืนทำอะไรไปบ้าง"],"decisions.tsv (เวลา, phase, ตัดสินใจ, เหตุผล, หลักฐาน, ผล) และหัวข้อ Attention จากผู้รีวิวต่างโมเดล","เก็บในเครื่อง ไม่ commit เว้นแต่จำเป็น"]
+]],
+["ปรับ pstack และ repo ให้เป็นของคุณ", [
+["automate-me","สร้าง mode skill สไตล์คุณจากประวัติการทำงาน","ใช้ agent มาสักพักและอยากให้ทำแบบที่คุณชอบโดยไม่ต้องบอกซ้ำ",["/automate-me","/automate-me อัปเดต mode skill ของผมจากงานตั้งแต่แก้ครั้งล่าสุด"],"skill ชื่อ <ชื่อคุณ>-mode และ PR ให้รีวิว","อ่าน transcript ของ workspace นี้ และเปิด PR"],
+["reflect","สกัดบทเรียนจากแชตนี้ไปปรับ skill","เพิ่งจบงานที่ลำบากหรือต้องแก้ agent หลายรอบ",["/reflect งานนี้นานเกินไป เก็บบทเรียนไม่ให้รอบหน้าซ้ำ"],"รายการ Accepted / Rejected / Backlog และรอคุณอนุมัติ","อนุมัติเฉพาะข้อที่จะเปลี่ยนการตัดสินใจในอนาคตจริง"],
+["correct","แก้ repo ให้ agent ทำผิดแบบเดิมไม่ได้อีก","ต้องคอยแก้เรื่องเดิมตั้งแต่สองครั้งขึ้นไป",["/correct agent ชอบเรียก database client ตรง ๆ แทนที่จะผ่าน repository layer","/correct"],"ตารางประเภทความผิด หลักฐาน และระดับที่แก้ (สถาปัตยกรรม → type/lint/CI → test → เอกสาร)","แก้โค้ดและ commit จริง"],
+["no-prose","ตัดเอกสารสั่ง agent ที่บวม แทนด้วยโค้ดและ check","AGENTS.md, CLAUDE.md, rules หรือ skill ยาวและไม่แน่ใจว่ามีผล",["/no-prose","/no-prose .claude/"],"ข้อบังคับกลายเป็น lint หรือ test, ข้อความตายถูกลบ, ที่เหลือพิสูจน์ด้วย blind test","ลบและแก้เอกสารจริง ควรรันใน branch แยก"],
+["make-bot-ui","สร้างหน้าเว็บที่กดปุ่มแล้วปลุก Grok Bot ผ่าน webhook","คุณใช้ Grok Bot และอยากมีปุ่มสั่งงาน เช่น คิวรีวิว",["/make-bot-ui หน้าคิวรีวิว กดอนุมัติแล้วให้ bot ทำต่อ"],"หน้าเว็บกับ server ในเครื่องที่ถือ key ไว้ และวิธีเปิดผ่าน Tailscale","พึ่ง Cursor Automations ใน Claude Code ขั้นนั้นจะถูกข้าม ห้ามวาง sender key ในแชต"]
+]]
+];
+
+// [ชื่อ, ใช้เมื่อ, วลีหรือตัวอย่าง prompt, ทำอะไร, คำเตือน]
+const PLAYBOOKS = [
+["เข้าใจและวินิจฉัย",[
+["Investigation","ถามแบบอ่านอย่างเดียว: ทำงานยังไง, ทำไม, แน่ใจไหม","/poteto-mode investigate ว่าทำไม background job timeout ทุกสองสามชั่วโมง บอกว่ารู้อะไร ใช้ข้อมูลอะไร สมมติฐานคืออะไร ยังไม่ต้องแก้โค้ด","ไล่โค้ด (เรียก why ถ้าถามเหตุผล) แล้วตอบพร้อมอ้างอิง หรือให้คำแนะนำพร้อมตารางข้อดีข้อเสีย",""],
+["Runtime forensics","อาการเกิดกับโปรเซสที่รันอยู่: memory leak, CPU หมุนตอน idle, จอกระตุก","/poteto-mode แอปกิน CPU 40% ทั้งที่ไม่ได้ทำอะไร หาสาเหตุจากตัวที่รันอยู่","เก็บ profile หรือ heap จริง พิสูจน์กลไก ชี้ไฟล์และบรรทัด ยังไม่แก้",""],
+["Trace forensics","มีไฟล์ profile อยู่แล้ว: cpuprofile, trace, spindump, heap snapshot","/poteto-mode นี่คือ cpuprofile ตอน startup ช้า เวลาไปอยู่ไหน บรรทัดไหนรับผิดชอบ ยังไม่ต้องแก้","แปลงไฟล์ให้ query ได้ หา hot path แล้ว map กลับไป source",""]
+]],
+["สร้างและแก้",[
+["Bug fix","มีของที่ทำงานผิด","/poteto-mode คำสั่งนี้ออก record สองตัวหลัง retry repro ก่อน แล้วแก้และ verify","repro เอง → ตัดสมมติฐานด้วยหลักฐาน runtime → แก้เล็กที่สุด → repro เดิมต้องผ่าน → commit test ก่อนตัวแก้ → เปิด PR",""],
+["Feature","เพิ่มหรือเปลี่ยนพฤติกรรม","/poteto-mode เพิ่ม flag --json output แบบ text ต้องเหมือนเดิมทุก byte verify ทั้งสองแบบ","ไล่ระบบ → architect → วางว่าอะไรขนานได้ → ให้ subagent เขียน → verify → commit เล็ก → เปิด PR",""],
+["Refactoring","เปลี่ยนโครงสร้างโดยพฤติกรรมเท่าเดิม","/poteto-mode ย้าย parsing ไป module เดียว zero behavior change บันทึก output ก่อนและพิสูจน์หลังแก้","ตรึงพฤติกรรมด้วย test หรือ snapshot → ลบของตายก่อน → ย้ายทีละก้าว → พิสูจน์ว่าเท่าเดิม ถ้าไม่ได้ทำให้อ่านง่ายขึ้นจะ revert",""],
+["Perf issue","ช้าแบบวัดได้","/poteto-mode startup ใช้ 1.8 วินาทีกับ fixture นี้ trace หาสาเหตุ แก้ แล้วขอตัวเลขก่อนหลัง","วัด baseline → ไล่จากวิธีถูกสุด (ไม่ต้องทำ → ไม่ทำซ้ำ → ทำน้อยลง → ...) → วัดใหม่และเทียบ",""],
+["Hillclimb","ดันตัวเลขตัวเดียวให้ดีขึ้นต่อเนื่องจนถึงเป้า","/poteto-mode hillclimb เวลา build ให้ลดอย่างน้อย 50% จาก baseline และลองอย่างน้อย 10 รอบ","สร้างเครื่องวัดและตรึงไว้ → หนึ่งสมมติฐานต่อรอบ → เก็บเฉพาะที่ชนะจริง ที่เหลือ revert → หนึ่ง commit ต่อหนึ่งชัยชนะ",""],
+["Prototype","ต้องตัดสินใจด้าน layout, interaction, timing หรือแนวทาง","/poteto-mode prototype เมนู dropdown สองสามแบบ ทำตัวสลับ แล้วถ่ายภาพมาให้เทียบ","โค้ดทิ้งได้ในโฟลเดอร์แยก ลองจริงทุกแบบ แล้วแนะนำ","ผลลัพธ์ไม่ใช่โค้ดที่เอาขึ้น production"],
+["Visual parity","UI ใหม่ต้องเหมือนของเดิมระดับ pixel","/poteto-mode ระยะแถวสูงเกินตอนเปิด flag รูปที่สองคือที่ถูก repro และแก้จนตรงกัน","ถ่าย baseline ก่อน เทียบด้วย image diff ต้องเป็นศูนย์ ห้ามแก้ baseline",""]
+]],
+["แผน PR และปล่อยงาน",[
+["Multi-phase plan","งานหลาย phase หรือหลาย PR","/poteto-mode แปลง design นี้เป็นแผน PR เล็กที่ตรวจได้ แต่ละตัวมีวิธี verify","ตอบคำถามค้างด้วย prototype → เขียนลำดับ PR, dependency และ checklist","ได้แค่แผน ไม่ลงมือจนกว่าคุณสั่ง"],
+["Opening a PR","เปิด PR (playbook อื่นเรียกตอนจบ)","/poteto-mode เปิด PR commit เล็กเรียงลำดับ ใส่หลักฐานใน description","ทำใน worktree, commit เล็ก, title แบบ type(scope): subject, body สรุปอ่านจบใน 1 นาที","เปิดเป็น PR พร้อมรีวิว ไม่ใช่ draft"],
+["Babysit","PR ติด conflict, review comment หรือ CI","/poteto-mode babysit this pr ทำให้เขียว · หรือแค่ถามสถานะ: check on pr 123","จัดการตามลำดับ conflict → comment → CI ตัดสินคำวิจารณ์ของ bot ด้วยหลักฐาน","ไม่ merge ไม่ rebase ถ้าต้อง rebase จะแจ้งคุณ"],
+["Shipping","จะ merge stack ที่เขียวแล้ว","/poteto-mode land the stack","ให้ agent ที่ไม่ได้เขียนโค้ดตรวจทุก PR แล้ว merge จากล่างขึ้นบนเฉพาะช่วงที่ผ่านต่อเนื่อง","merge จริง ย้อนยาก"]
+]],
+["งานยาวและอัตโนมัติ",[
+["Autonomous run","ขับงานเดียวจนถึงเกณฑ์เสร็จโดยไม่หยุด","/poteto-mode ผมไม่อยู่ ทำต่อจน check ของ migration รายงาน caller เก่าเป็นศูนย์ เก็บ log","ตั้งเกณฑ์ → loop: แก้เล็ก → ตรวจ → commit หรือทิ้ง → จด",""],
+["Autopilot-full","คิว PR ที่ไม่ขึ้นต่อกัน อยากให้ merge ครบ","/poteto-mode full autopilot on this queue แต่ละข้อไม่ขึ้นต่อกัน ขอ merge ครบตอนเช้า","หนึ่ง agent ต่อ PR ตั้งแต่สร้างจน merge โดยมี swarm ที่ไม่ได้เขียนโค้ดตรวจก่อน","merge เองจริง ใช้ cloud agent ของ Cursor ลองกับงานเสี่ยงต่ำก่อน"],
+["Autopilot-stack","เหมือนข้างบนแต่คุณ merge เอง","/poteto-mode autopilot ห้างานนี้ แต่ don't merge ผมจะ land เอง","สร้างและ verify PR พร้อมคำตัดสิน ซ้อนกันเฉพาะที่พึ่งกันจริง",""],
+["Pause safely","ต้องปิดเครื่องหรือพักงานกลางคัน","/poteto-mode pause safely ผมจะ restart เครื่อง","จบหรือถอยขั้นปัจจุบัน, commit wip:, เขียนโน้ตสำหรับกลับมาต่อ","พูดว่า \"ทำต่อ\" จะไม่ pause"],
+["Session pickup","รับช่วงงานที่ agent อื่นหรือคุณเองทำค้าง","/poteto-mode take over this branch อ่าน decision log ดูว่าเสร็จอะไรแล้ว ทำต่อ ห้ามทำซ้ำ","อ่านร่องรอยเดิม ระบุจุดต่อ ตรวจคำอ้างที่รับมากับของจริง",""]
+]],
+["ดูแล skill และเครื่อง",[
+["Authoring a skill","เขียนหรือแก้ SKILL.md","/poteto-mode เขียน skill สำหรับ verify database migration ของ repo นี้","ใช้ create-skill ตรวจ frontmatter และลิงก์ แล้วเปิด PR",""],
+["Eval","อยากรู้ว่าแก้ skill หรือ prompt แล้วดีขึ้นจริงไหม","/poteto-mode run the eval playbook กับการแก้ skill นี้ โจทย์เดียวกันทั้งสองแบบ ให้ผู้ทำไม่รู้ว่าถูกทดสอบ","ทดสอบแบบ blind หลายรอบ มีกรรมการต่างโมเดล แล้วแนะนำให้รับ ตัด หรือทิ้ง",""],
+["Worktree cleanup","ดิสก์เต็มจาก worktree หรือ iOS simulator เก่า","/poteto-mode อะไรกินดิสก์ ลบ worktree ที่ลบได้อย่างปลอดภัย","จัดประเภททุก worktree ลบเฉพาะที่พิสูจน์ว่าปลอดภัย ถามก่อนถ้ามีงานยังไม่ commit","เป็นการลบจริง"]
+]]
+];
+
+// [slug, ชื่อ, กฎ, ใช้เมื่อ]
+const PRINCIPLES = [
+["แกนหลัก (ควรสร้างแค่ไหน คิดใหม่เมื่อไหร่)",[
+["laziness-protocol","Laziness Protocol","เอนไปทางลบ และแก้ให้เล็กที่สุดที่แก้ปัญหาได้","กำลังจะเพิ่ม abstraction หรือ layer"],
+["foundational-thinking","Foundational Thinking","เลือก data structure ให้ถูกก่อนเขียน logic","เริ่มงานที่มี type หรือ state ใหม่"],
+["redesign-from-first-principles","Redesign from First Principles","ออกแบบใหม่เสมือน requirement นี้มีตั้งแต่วันแรก ไม่แปะเพิ่ม","มี requirement ใหม่เข้าระบบเดิม"],
+["attack-the-premise","Attack the Premise","เขียนสมมติฐานร่วมออกมาแล้วทดสอบมันตรง ๆ","แก้สองครั้งขึ้นไปบนความเชื่อเดียวกันแล้วยังไม่ผ่าน"],
+["subtract-before-you-add","Subtract Before You Add","ลบของตายก่อน แล้วค่อยสร้างต่อ","refactor, rewrite, เพิ่มของ"],
+["minimize-reader-load","Minimize Reader Load","ลดจำนวนชั้นที่ต้องไล่และ state ที่ต้องจำ","โค้ดอ่านแล้วตามยาก"],
+["outcome-oriented-execution","Outcome-Oriented Execution","มุ่งไปปลายทาง ไม่สร้างโค้ดเชื่อมชั่วคราว","migration ที่แบ่ง phase ชัด"],
+["experience-first","Experience First","เลือกประสบการณ์ผู้ใช้มากกว่าความสะดวกคนเขียน","ต้องแลกเรื่อง UX หรือ scope"],
+["exhaust-the-design-space","Exhaust the Design Space","ทำ prototype แข่งกัน 2-3 แบบก่อนเลือก","เรื่องใหม่ที่ไม่มีตัวอย่างใน codebase"],
+["build-the-lever","Build the Lever","สร้าง script หรือเครื่องมือที่ทำและพิสูจน์งานได้ซ้ำ","งานใดก็ตามที่ไม่เล็กจิ๋ว"]
+]],
+["สถาปัตยกรรม",[
+["model-the-domain","Model the Domain","เก็บกฎไว้ในโครงสร้าง ไม่กระจายเป็น if","boolean หลายตัวต้อง sync กัน"],
+["boundary-discipline","Boundary Discipline","ตรวจข้อมูลที่ขอบระบบ ข้างในเชื่อ type","เขียน validation และ error handling"],
+["type-system-discipline","Type System Discipline","ทำให้สถานะผิดเขียนออกมาไม่ได้","ออกแบบ type ในภาษา static type"],
+["make-operations-idempotent","Make Operations Idempotent","รันกี่ครั้งหรือพังตรงไหนก็จบที่ผลเดียวกัน","มี retry, crash, restart"],
+["migrate-callers-then-delete-legacy-apis","Migrate Callers Then Delete Legacy APIs","ย้ายผู้เรียกแล้วลบ API เก่าในรอบเดียว","มี API ภายในตัวใหม่แทนตัวเก่า"],
+["separate-before-serializing-shared-state","Separate Before Serializing Shared State","แยกไม่ให้ต้องแชร์ก่อน ค่อยคิดเรื่อง lock","หลายตัวอาจเขียนที่เดียวกัน"]
+]],
+["การพิสูจน์",[
+["prove-it-works","Prove It Works","ตรวจของจริง ไม่ใช่ตัวแทนหรือคำรายงาน","ก่อนบอกว่าเสร็จ"],
+["fix-root-causes","Fix Root Causes","แก้ที่จุดแรกที่ระบบผิด ไม่ใช่จุดที่อาการโผล่","debug"],
+["sequence-verifiable-units","Sequence Work into Verifiable Units","แบ่งเป็นหน่วยเล็กที่ตรวจได้ ผ่านแล้วค่อยไปต่อ","งานหลายขั้น และการจัด commit"],
+["test-behavior-not-implementation","Test Behavior, Not Implementation","test สิ่งที่ผู้ใช้โค้ดสังเกตได้","เขียนหรือแก้ test"],
+["explain-the-number","Explain the Number","รู้ว่าอะไรจำกัดตัวเลข และมันวัดสิ่งที่คิดจริงไหม","วัดความเร็วหรือผล eval"]
+]],
+["การมอบหมายงาน",[
+["guard-the-context-window","Guard the Context Window","ให้ subagent อ่านของก้อนใหญ่ แชตหลักเก็บแค่สรุป","ไฟล์ยาว output เยอะ"],
+["never-block-on-the-human","Never Block on the Human","งานย้อนได้ให้ทำเลยแล้วเสนอผล ถามเฉพาะที่ย้อนไม่ได้","กำลังจะถามว่า \"ให้ทำไหม\""]
+]],
+["Meta",[
+["encode-lessons-in-structure","Encode Lessons in Structure","เปลี่ยนคำสั่งที่ต้องพูดซ้ำเป็น lint, check หรือ script","กำลังเขียนคำเตือนเดิมครั้งที่สอง"]
+]]
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ex = s => `<div class="ex"><pre>${esc(s)}</pre></div>`;
+
+document.getElementById("cmd-list").innerHTML = GROUPS.map(([g,items]) =>
+  `<div class="group"><h3>${g}</h3>${items.map(([n,sum,when,exs,out,warn]) =>
+    `<article class="item" id="cmd-${n}"><h4>/${n}</h4><p class="sum">${esc(sum)}</p>
+     <p><span class="lbl">ใช้เมื่อ </span>${esc(when)}</p>
+     <div class="lbl">ตัวอย่าง</div>${exs.map(ex).join("")}
+     <p><span class="lbl">ได้อะไรกลับมา </span>${esc(out)}</p>
+     ${warn?`<div class="warn">${esc(warn)}</div>`:""}</article>`).join("")}</div>`).join("");
+
+document.getElementById("pb-list").innerHTML = PLAYBOOKS.map(([g,items]) =>
+  `<div class="group"><h3>${g}</h3>${items.map(([n,when,p,does,warn]) =>
+    `<article class="item"><h4 data-fixed>${n}</h4><p class="sum">${esc(when)}</p>${ex(p)}
+     <p><span class="lbl">ทำอะไร </span>${esc(does)}</p>${warn?`<div class="warn">${esc(warn)}</div>`:""}</article>`).join("")}</div>`).join("");
+
+document.getElementById("pr-list").innerHTML = PRINCIPLES.map(([g,items]) =>
+  `<div class="group"><h3>${g}</h3><div class="table"><table><tr><th>ชื่อ</th><th>กฎ</th><th>ใช้เมื่อ</th></tr>${items.map(([slug,n,rule,when]) =>
+    `<tr class="item"><td><a data-fixed href="https://github.com/cursor/plugins/blob/main/pstack/skills/principle-${slug}/SKILL.md">${n}</a></td><td>${esc(rule)}</td><td>${esc(when)}</td></tr>`).join("")}</table></div></div>`).join("");
+
+document.querySelectorAll(".ex").forEach(box => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = "คัดลอก";
+  b.onclick = () => {
+    const text = box.querySelector("pre").textContent;
+    const done = ok => { b.textContent = ok ? "คัดลอกแล้ว" : "เลือกข้อความเอง"; setTimeout(() => b.textContent = "คัดลอก", 1500); };
+    navigator.clipboard ? navigator.clipboard.writeText(text).then(() => done(true), () => done(false)) : done(false);
+  };
+  box.appendChild(b);
+});
+
+// สลับชื่อคำสั่งและ path ระหว่าง Cursor กับ Claude Code
+const names = GROUPS.flatMap(g => g[1].map(c => c[0])).sort((a,b) => b.length - a.length);
+const cmdRe = new RegExp("(^|[^\\w:.\\-/~<])/(" + names.join("|") + "|principle-(?:<[^>]+>|[a-z-]+))(?![\\w\\-/])", "g");
+const toCC = s => s.replace(cmdRe, "$1/pstack:$2")
+  .replace(/~\/\.cursor\/rules\/pstack-models\.mdc/g, "~/.claude/rules/pstack-models.md")
+  .replace(/\.cursor\/skills/g, ".claude/skills");
+
+const texts = [];
+const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+for (let n; (n = walker.nextNode()); ) {
+  if (!n.parentElement.closest("[data-fixed]"))
+    texts.push([n, n.nodeValue]);
+}
+
+function setMode(mode){
+  const cc = mode === "cc";
+  texts.forEach(([n,orig]) => {
+    const cursorOnly = n.parentElement.closest('[data-only="cur"]');
+    n.nodeValue = cc && !cursorOnly ? toCC(orig) : orig;
+  });
+  document.querySelectorAll("[data-only]").forEach(el => el.hidden = el.dataset.only !== mode);
+  document.getElementById("m-cc").setAttribute("aria-pressed", cc);
+  document.getElementById("m-cur").setAttribute("aria-pressed", !cc);
+  try { localStorage.setItem("pstack-mode", mode); } catch (e) {}
+}
+document.getElementById("m-cc").onclick = () => setMode("cc");
+document.getElementById("m-cur").onclick = () => setMode("cur");
+let saved = "cc";
+try { saved = localStorage.getItem("pstack-mode") || "cc"; } catch (e) {}
+setMode(saved === "cur" ? "cur" : "cc");
+
+document.getElementById("q").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase().replace("pstack:", "");
+  let hits = 0;
+  document.querySelectorAll("#cmd-list .group, #pb-list .group, #pr-list .group").forEach(group => {
+    const head = group.querySelector("h3").textContent.toLowerCase();
+    let shown = 0;
+    group.querySelectorAll(".item").forEach(item => {
+      const hay = (item.textContent + " " + head).toLowerCase().replace(/pstack:/g, "");
+      item.hidden = !!q && !hay.includes(q);
+      if (!item.hidden) shown++;
+    });
+    group.hidden = !shown;
+    hits += shown;
+  });
+  document.getElementById("empty").hidden = hits > 0;
+});
+</script>
+</body>
+</html>
