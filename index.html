@@ -106,6 +106,7 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;border-top:1px solid 
   <a href="#flows">ตัวอย่างงานจริง</a>
   <a href="#principles">Principle ทั้ง 24</a>
   <a href="#config">ตั้งค่าโมเดลและค่าใช้จ่าย</a>
+  <a href="#migrate">project ที่มี subagent เดิม</a>
   <a href="#extra">Agent, Benny, ของนอก pstack</a>
   <a href="#fix">แก้ปัญหาและข้อผิดพลาด</a>
 </nav>
@@ -349,6 +350,72 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;border-top:1px solid 
 <li>คำถามที่รันแล้วรู้คำตอบ → ทำ prototype ไม่ต้องเถียง</li>
 <li>ย้อนกลับแพง → <code>/architect</code> แล้ว <code>/interrogate</code> ก่อนปล่อย</li>
 <li>หลาย PR → เขียนแผน หลัง design นิ่งแล้ว</li>
+</ul>
+</section>
+
+<section id="migrate">
+<h2>ใช้ pstack กับ project ที่มี subagent อยู่แล้ว</h2>
+<p><b>ไม่ต้อง migrate</b> agent เดิมกับของ pstack อยู่ร่วมกันได้ แต่ <code>/poteto-mode</code> ใช้ <code data-fixed>poteto-agent</code> ในขั้นตอนของ playbook และจะไม่หยิบ agent ของคุณไปใช้เอง</p>
+
+<h3>1. สำรวจก่อนว่าอะไรซ้อนกัน</h3>
+<div data-only="cc"><div class="ex"><pre>อ่าน agent ทั้งหมดใน .claude/agents และ CLAUDE.md เทียบกับ pstack
+บอกว่าตัวไหนซ้ำ ตัวไหนควรเก็บ และมีกฎไหนขัดกับ playbook ของ poteto-mode
+ห้ามแก้หรือลบไฟล์</pre></div></div>
+<div data-only="cur" hidden><div class="ex"><pre>อ่าน agent ทั้งหมดใน .cursor/agents และ .cursor/rules เทียบกับ pstack
+บอกว่าตัวไหนซ้ำ ตัวไหนควรเก็บ และมีกฎไหนขัดกับ playbook ของ poteto-mode
+ห้ามแก้หรือลบไฟล์</pre></div></div>
+
+<h3>2. ตัดสินทีละตัว</h3>
+<div class="table"><table>
+<tr><th>agent เดิมของคุณ</th><th>แนะนำ</th></tr>
+<tr><td>รู้เรื่องเฉพาะของ project (domain, DB, deploy, กฎของทีม)</td><td>เก็บไว้ pstack ไม่มีความรู้ส่วนนี้</td></tr>
+<tr><td>code reviewer ทั่วไป</td><td>เทียบกับ <code>/interrogate</code> ก่อนเลิกใช้</td></tr>
+<tr><td>ผู้เขียนโค้ดทั่วไป</td><td>ให้ <code data-fixed>poteto-agent</code> ทำแทน</td></tr>
+<tr><td>ตัวทดสอบแอป</td><td>เก็บไว้ หรือให้ <code>/create-verification-skill</code> นำวิธีของมันไปใช้</td></tr>
+</table></div>
+
+<h3>3. บอกว่าตัวที่เก็บไว้ใช้ตอนไหน</h3>
+<p>ใส่ใน <span data-only="cc"><code>CLAUDE.md</code></span><span data-only="cur" hidden><code>.cursor/rules</code></span> ของ project โดยเปลี่ยน <code>&lt;ชื่อ agent&gt;</code> เป็นชื่อจริง</p>
+<div class="ex"><pre>เมื่อทำงานด้วย pstack:
+- งานที่แตะ database ให้ &lt;ชื่อ agent&gt; ตรวจก่อนสรุปผล
+- งานเขียนโค้ดยังใช้ poteto-agent ตามเดิม</pre></div>
+<ul>
+<li>ให้ agent เดิมเป็นผู้ตรวจเพิ่ม มากกว่าแทน <code data-fixed>poteto-agent</code> เพราะ agent เดิมไม่ได้อ่านหลักการของ poteto-mode ก่อนทำงาน</li>
+<li><code>description</code> ที่กว้างมากอาจแย่งงานกับ pstack ให้เขียนให้แคบลง</li>
+<li>อย่าเพิ่งลบของเดิม ใช้คู่กันสักพักแล้วค่อยตัดตัวที่ไม่ถูกเรียก</li>
+<li>กฎแบบข้างบนยังไม่ได้ทดสอบว่าถูกทำตามสม่ำเสมอแค่ไหน ให้ลองกับงานเล็กแล้วถามว่ารอบนั้น spawn agent อะไร</li>
+</ul>
+
+<h3>4. ตรวจหลัง migrate: มี agent อะไร ใช้ model ไหน</h3>
+<div data-only="cc"><div class="ex"><pre>project นี้เอา pstack มาใช้ร่วมกับ subagent เดิมแล้ว ช่วยสรุปให้หน่อย ห้ามแก้ไฟล์
+
+1. ดู git log และ diff ของ .claude/, CLAUDE.md, AGENTS.md
+   ว่าตั้งแต่ลง pstack มี agent หรือกฎไหนถูกเพิ่ม แก้ หรือลบ
+2. ทำตาราง agent ที่ใช้ได้ตอนนี้: ชื่อ, มาจากไหน (project / user / plugin),
+   ใช้ตอนไหน, model, effort และค่านั้นกำหนดไว้ที่ไฟล์ไหน
+3. ดู transcript ของ project นี้ว่าที่รันจริง spawn agent ไหน กี่ครั้ง ด้วย model อะไร
+4. ชี้จุดที่ที่ตั้งค่าไว้กับที่รันจริงไม่ตรงกัน
+
+ถ้าข้อไหนหาหลักฐานไม่ได้ ให้บอกว่าไม่รู้ ห้ามเดา</pre></div></div>
+<div data-only="cur" hidden><div class="ex"><pre>project นี้เอา pstack มาใช้ร่วมกับ subagent เดิมแล้ว ช่วยสรุปให้หน่อย ห้ามแก้ไฟล์
+
+1. ดู git log และ diff ของ .cursor/, AGENTS.md
+   ว่าตั้งแต่ลง pstack มี agent หรือกฎไหนถูกเพิ่ม แก้ หรือลบ
+2. ทำตาราง agent ที่ใช้ได้ตอนนี้: ชื่อ, มาจากไหน (project / user / plugin),
+   ใช้ตอนไหน, model, effort และค่านั้นกำหนดไว้ที่ไฟล์ไหน
+3. ดู transcript ของ project นี้ว่าที่รันจริง spawn agent ไหน กี่ครั้ง ด้วย model อะไร
+4. ชี้จุดที่ที่ตั้งค่าไว้กับที่รันจริงไม่ตรงกัน
+
+ถ้าข้อไหนหาหลักฐานไม่ได้ ให้บอกว่าไม่รู้ ห้ามเดา</pre></div></div>
+<div class="table"><table>
+<tr><th>Agent</th><th>ดู model จาก</th></tr>
+<tr><td>agent ของ project หรือ user</td><td>บรรทัด <code>model:</code> ในไฟล์ agent ถ้าไม่มี ปกติใช้ตาม session หรือค่า default ของ subagent ที่ตั้งไว้</td></tr>
+<tr><td><code data-fixed>poteto-agent</code> และ agent ที่ skill ของ pstack spawn</td><td><code>~/.cursor/rules/pstack-models.mdc</code> ถ้าไม่มีก็ใช้ค่าเริ่มต้นของ skill (ดู <a href="#config">ตั้งค่าโมเดล</a>)</td></tr>
+</table></div>
+<ul>
+<li>ค่าในไฟล์บอกแค่ว่าตั้งใจให้ใช้อะไร ตอนเรียกอาจระบุ model ทับได้ จึงต้องดู transcript ด้วย</li>
+<li>ถ้าไม่ได้ commit ไฟล์ agent และกฎไว้ git จะบอกประวัติไม่ได้</li>
+<li>transcript และไฟล์ตั้งค่าโมเดลอยู่ในเครื่องของคนที่รัน ถ้าคนอื่นในทีมเป็นคนทำ คุณจะเห็นแค่ส่วนที่อยู่ใน git</li>
 </ul>
 </section>
 
