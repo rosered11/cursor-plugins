@@ -1,17 +1,20 @@
 {
-    "$schema": "https://json.schemastore.org/claude-code-settings.json",
-    "permissions": {
-        "allow": [
-            "Edit",
-            "Write",
-            "Read",
-            "WebFetch",
-            "Bash"
-        ],
-        "deny": [
-            "mcp__claude-artifacts",
-            "mcp__claude_ai_Claude_Docs",
-            "Skill(pstack:setup-pstack)"
-        ]
-    }
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Edit",
+      "Write",
+      "Read",
+      "WebFetch",
+      "Bash"
+    ],
+    "deny": [
+      "mcp__claude-artifacts",
+      "mcp__claude_ai_Claude_Docs",
+      "Skill(pstack:setup-pstack)"
+    ]
+  },
+  "enabledPlugins": {
+    "pstack@cursor-plugins": true
+  }
 }
